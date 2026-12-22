@@ -106,8 +106,8 @@ pages['components.html']=('Components: semaje','Every part of semaje: what it do
 
 <section class="card" aria-labelledby="c-sso"><span class="tag">Core</span><h3 id="c-sso">Sign-in and single sign-on</h3>
 <p>Email and password accounts, or single sign-on through your organization's OpenID Connect provider (Authorization Code with PKCE). Keycloak, Authelia and Dex are documented. You can turn off password sign-in completely.</p>
-<ul><li>Checked: the full sign-in flow against a test identity provider, including replay and forged-callback attempts.</li>
-<li>Limit: not yet tried against a real Keycloak, Authelia or Dex install. Single logout is not built.</li></ul></section>
+<ul><li>Checked: the full sign-in flow through a real Dex provider's login page in a browser, including replayed and cross-browser callbacks, uninvited users and invites.</li>
+<li>Limit: Keycloak and Authelia have not been tried yet. Single logout is not built.</li></ul></section>
 </div>
 ''')
 pages['self-host.html']=('Run semaje: semaje','How to run semaje on your own machine or server.', '''
