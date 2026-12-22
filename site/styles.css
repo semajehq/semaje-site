@@ -29,6 +29,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Class display rules (e.g. .actions { display: flex }) must never undo the hidden attribute. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -107,3 +109,5 @@ footer .inner { padding-top: 24px; padding-bottom: 40px; }
   /* A wide table scrolls inside its box; keep the caption inside the visible width. */
   caption { position: sticky; left: 0; max-width: calc(100vw - 42px); }
 }
+
+.note-inline { color: var(--muted); font-size: 15px; margin-top: 16px; }

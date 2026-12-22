@@ -10,7 +10,7 @@ const site = join(root, 'site')
 const pages = readdirSync(site).filter(f => f.endsWith('.html'))
 const html = Object.fromEntries(pages.map(f => [f, readFileSync(join(site, f), 'utf8')]))
 const text = s => s.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ')
-const NAV_PAGES = ['index.html', 'components.html', 'accuracy.html', 'self-host.html']
+const NAV_PAGES = ['index.html', 'components.html', 'accuracy.html', 'self-host.html', 'pricing.html']
 
 test('committed pages match the builder output', () => {
   execFileSync('python3', [join(root, 'scripts/build_pages.py'), '--check'], { stdio: 'pipe' })
@@ -21,7 +21,8 @@ test('every local link and asset exists, and in-page anchors have targets', () =
     for (const [, ref] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^https:\/\//.test(ref)) continue
       assert.ok(!/^(http:|javascript:|data:)/.test(ref), `${f}: unsafe or insecure link ${ref}`)
-      if (ref === '#') { assert.match(h, /id="signin-go"[^>]*href="#"|href="#"[^>]*id="signin-go"/, `${f}: bare # link`); continue }
+      // A '#' placeholder is allowed only on a script-filled button inside a block that starts hidden.
+      if (ref === '#') { assert.match(h, /<div[^>]*\bhidden\b[^>]*>(?:(?!<\/div>)[\s\S])*?href="#"/, `${f}: bare # link outside a hidden, script-filled block`); continue }
       const [path, anchor] = ref.split('#')
       const target = path ? path : f
       assert.ok(existsSync(join(site, target)), `${f}: broken link ${ref}`)
@@ -89,6 +90,14 @@ test('every component is introduced on the components page', () => {
     assert.ok(t.includes(name), `components page mentions ${name}`)
   // Each component card states a limit or what was checked, never only a pitch.
   for (const card of html['components.html'].match(/<section class="card"[\s\S]*?<\/section>/g)) assert.match(card, /Checked:|Limit:|An entry means/, card.slice(0, 80))
+})
+
+test('pricing: open source is free, enterprise is billed per engagement, no invented prices or contacts', () => {
+  const t = text(html['pricing.html'])
+  assert.match(t, /Apache-2\.0/); assert.match(t, /without paying anyone/); assert.match(t, /Billed per engagement/)
+  assert.ok(!/[$€£]\s?\d|KES\s?\d|\d+\s?(USD|EUR)|per (month|seat|user)/i.test(t), 'no published prices')
+  assert.ok(!/@[a-z0-9-]+\.[a-z]/i.test(html['pricing.html']), 'no hard-coded email address')
+  assert.equal(JSON.parse(readFileSync(join(site, 'config.json'), 'utf8')).enterpriseContact, '')
 })
 
 test('config.json ships unlinked, so a fresh copy never points at someone else\'s server', () => {

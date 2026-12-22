@@ -19,7 +19,7 @@ let browser, plain, linked, plainBase, linkedBase
 const listen = server => new Promise(r => server.listen(0, '127.0.0.1', () => r(`http://127.0.0.1:${server.address().port}`)))
 before(async () => {
   plain = createSiteServer(); plainBase = await listen(plain)
-  linked = createSiteServer(undefined, { '/config.json': JSON.stringify({ appUrl: 'https://semaje.example.org', name: 'Example Org' }) })
+  linked = createSiteServer(undefined, { '/config.json': JSON.stringify({ appUrl: 'https://semaje.example.org', name: 'Example Org', enterpriseContact: 'mailto:enterprise@example.org' }) })
   linkedBase = await listen(linked)
   browser = await chromium.launch()
 })
@@ -66,6 +66,23 @@ test('sign-in: unlinked copy explains setup; linked copy points at the server /l
     assert.equal(await go.getAttribute('href'), 'https://semaje.example.org/login')
     assert.equal(await page.locator('#signin-unconfigured').isVisible(), false)
     await page.screenshot({ path: join(shots, 'sign-in-linked-390.png'), fullPage: true })
+    assert.deepEqual(problems, [])
+  } finally { await close() }
+})
+
+test('pricing: enterprise contact appears only when configured', async () => {
+  let { page, problems, close } = await visit(plainBase, 'pricing.html', 390)
+  try {
+    assert.equal(await page.locator('#enterprise-contact').isVisible(), false)
+    assert.ok(await page.getByRole('link', { name: 'github.com/semajehq' }).isVisible())
+    assert.deepEqual(problems, [])
+  } finally { await close() }
+  ;({ page, problems, close } = await visit(linkedBase, 'pricing.html', 390))
+  try {
+    const link = page.getByRole('link', { name: 'Talk to us about an enterprise build' })
+    await link.waitFor()
+    assert.equal(await link.getAttribute('href'), 'mailto:enterprise@example.org')
+    await page.screenshot({ path: join(shots, 'pricing-linked-390.png'), fullPage: true })
     assert.deepEqual(problems, [])
   } finally { await close() }
 })

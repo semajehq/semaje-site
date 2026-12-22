@@ -7,7 +7,7 @@
 Standard library only. Edit copy here, never in site/*.html.
 Every number must trace to a measured source listed on accuracy.html.
 """
-NAV=[('index.html','Overview'),('components.html','Components'),('accuracy.html','Language accuracy'),('self-host.html','Run it')]
+NAV=[('index.html','Overview'),('components.html','Components'),('accuracy.html','Language accuracy'),('self-host.html','Run it'),('pricing.html','Pricing')]
 def page(fname, title, desc, body):
     cur = ' aria-current="page"'
     links=''.join(f'<li><a href="{h}"{cur if h==fname else ""}>{t}</a></li>' for h,t in NAV)
@@ -57,6 +57,9 @@ pages['index.html']=('semaje: speech to text and back, on your own servers',
 
 <h2>About the language numbers</h2>
 <div class="note"><p>The language registry lists 1,693 languages, and 1,674 of them can be sent to an installed speech engine. That is not the same as accuracy. Accuracy has been measured on a small set of languages so far, with small samples. The <a href="accuracy.html">accuracy page</a> lists every measured number and how it was measured. A language that isn't on that page hasn't been checked.</p></div>
+
+<h2>Free, and open source</h2>
+<p>semaje costs nothing to run: it is Apache-2.0 licensed, and you host it yourself. If your organization wants semaje designed, deployed and supported for you, that enterprise work is scoped and billed per engagement. See <a href="pricing.html">pricing</a>.</p>
 
 <h2>Built from open parts</h2>
 <p>Speech recognition uses OpenAI Whisper (MIT) and Meta Omnilingual ASR (Apache-2.0). Speech output uses Piper by default. Sign-in works with open-source identity providers such as Keycloak, Authelia or Dex. Everything runs with Docker Compose on a single machine, and nothing requires a hosted AI service.</p>
@@ -221,6 +224,48 @@ WAXAL_FULL
 
 <h2>Where these come from</h2>
 <p>Each table matches <code>docs/languages.md</code> in the semaje repository, which also has the commands to reproduce it. The speech recognition evals fail if a language gets worse than its recorded threshold.</p>
+''')
+
+pages['pricing.html']=('Pricing: semaje','semaje is free open-source software. Enterprise builds and deployments are billed per engagement.', '''
+<h1>Free to run. Paid when you want us to build it for you.</h1>
+<p class="lede">semaje is open source under the Apache-2.0 license. You can run it, change it and use it commercially without paying anyone. Billing starts only when an organization asks for an enterprise build, deployment or support.</p>
+
+<h2>Two ways to use semaje</h2>
+<div class="grid">
+<section class="card" aria-labelledby="p-oss"><span class="tag">Free</span><h3 id="p-oss">Open source</h3>
+<p>Everything in the repositories, on your own hardware.</p>
+<ul>
+<li>Transcription, speech output, library, search and exports</li>
+<li>Teams, roles, API keys, audit log and single sign-on</li>
+<li>Browser extension and meeting bot</li>
+<li>Your audio and transcripts stay on your machines</li>
+<li>Help through public issues on GitHub</li>
+</ul>
+<div class="actions"><a class="button secondary" href="self-host.html">Run it yourself</a></div>
+</section>
+
+<section class="card" aria-labelledby="p-ent"><span class="tag">Billed per engagement</span><h3 id="p-ent">Enterprise</h3>
+<p>For organizations that want semaje designed, deployed and looked after for them. Each engagement is scoped and quoted on its own, and you're billed only for what you agree to.</p>
+<ul>
+<li>Deployment on your servers or your cloud account, including TLS and backups</li>
+<li>Connecting your identity provider for single sign-on</li>
+<li>Accuracy testing on your own consented recordings, and model choice for your languages</li>
+<li>Custom voices, and tuning for your vocabulary and domain</li>
+<li>Integrations with your tools, and changes built for your workflow</li>
+<li>Support terms and response times agreed in writing</li>
+</ul>
+<div class="actions" id="enterprise-contact" hidden><a class="button" id="enterprise-contact-link" href="#">Talk to us about an enterprise build</a></div>
+<p id="enterprise-contact-missing" class="note-inline">To ask about an enterprise build, contact the semaje team through <a href="https://github.com/semajehq">github.com/semajehq</a>.</p>
+</section>
+</div>
+
+<h2>What stays the same either way</h2>
+<ul>
+<li>The software is the same open-source code. Enterprise work doesn't lock features behind a license.</li>
+<li>Your data stays where you run semaje. An engagement doesn't need your recordings to leave your infrastructure unless you choose to share them.</li>
+<li>Accuracy claims follow the <a href="accuracy.html">measured evidence</a>. If your languages aren't measured yet, measuring them comes first.</li>
+</ul>
+<script type="module" src="contact.js"></script>
 ''')
 
 import os, sys
