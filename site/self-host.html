@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run semaje: semaje</title>
+<meta name="description" content="How to run semaje on your own machine or server.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="inner">
+<a class="brand" href="index.html">semaje</a>
+<nav class="primary" aria-label="Site"><ul><li><a href="index.html">Overview</a></li><li><a href="components.html">Components</a></li><li><a href="accuracy.html">Language accuracy</a></li><li><a href="self-host.html" aria-current="page">Run it</a></li></ul></nav>
+<a class="button secondary signin-link" href="sign-in.html">Sign in</a>
+</div></header>
+<main id="main">
+<h1>Run it yourself</h1>
+<p class="lede">semaje runs with Docker Compose. The default profile fits a laptop CPU with 8 GB of memory.</p>
+
+<h2>Start</h2>
+<div class="table-wrap"><pre style="margin:0;padding:14px 16px;overflow-x:auto"><code>git clone https://github.com/semajehq/semaje
+cd semaje
+cp .env.example .env
+deploy/semaje cpu up</code></pre></div>
+<p>The web app then runs on <code>http://localhost:8080</code>. By default it's single-user with no sign-in, and it only listens on this machine. It refuses to start on a network address in that mode.</p>
+
+<h2>Open it to a team</h2>
+<ol>
+<li>Set <code>AUTH_ADAPTER=local-db</code> and a random <code>JWT_SECRET</code> (<code>openssl rand -hex 32</code>).</li>
+<li>To add single sign-on, register semaje as an OpenID Connect client in your identity provider and set the <code>OIDC_*</code> values. The platform's <code>docs/sso.md</code> covers Keycloak, Authelia and Dex.</li>
+<li>Put a TLS-terminating proxy in front of it. The stack has no TLS of its own.</li>
+<li>The first account becomes the workspace owner. Other people join by invite, or through allowed email domains with single sign-on.</li>
+</ol>
+
+<h2>Choose models for your hardware</h2>
+<div class="table-wrap"><table>
+<caption>Larger models are slower and more accurate. These are recommendations. Only the 8 GB CPU defaults have measured accuracy numbers so far.</caption>
+<thead><tr><th scope="col">Hardware</th><th scope="col">Whisper</th><th scope="col">Omnilingual</th></tr></thead>
+<tbody>
+<tr><td>CPU, 8 GB</td><td><code>base</code></td><td><code>omniASR_CTC_300M_v2</code></td></tr>
+<tr><td>CPU, 16 GB</td><td><code>small</code></td><td><code>omniASR_CTC_1B_v2</code></td></tr>
+<tr><td>GPU, 8 GB</td><td><code>large-v3-turbo</code></td><td><code>omniASR_LLM_1B_v2</code></td></tr>
+<tr><td>GPU, 16 GB or more</td><td><code>large-v3</code></td><td><code>omniASR_LLM_3B_v2</code></td></tr>
+</tbody></table></div>
+<p>Models download only when an operator chooses to. Nothing is fetched on its own.</p>
+</main>
+<footer><div class="inner">
+<p>semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components: semaje</title>
+<meta name="description" content="Every part of semaje: what it does, how it is tested, and its current limits.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="inner">
+<a class="brand" href="index.html">semaje</a>
+<nav class="primary" aria-label="Site"><ul><li><a href="index.html">Overview</a></li><li><a href="components.html" aria-current="page">Components</a></li><li><a href="accuracy.html">Language accuracy</a></li><li><a href="self-host.html">Run it</a></li></ul></nav>
+<a class="button secondary signin-link" href="sign-in.html">Sign in</a>
+</div></header>
+<main id="main">
+<h1>The parts of semaje</h1>
+<p class="lede">Each part lives in its own repository and can be run, tested and upgraded on its own. Here is what each one does, what has been checked, and what hasn't.</p>
+
+<div class="grid">
+<section class="card" aria-labelledby="c-platform"><span class="tag">Core</span><h3 id="c-platform">Platform (semaje)</h3>
+<p>The API, job workers and database. It handles uploads, the transcription queue, the transcript library, search, exports, workspaces, roles, API keys, webhooks and the audit log.</p>
+<ul><li>Checked: unit and Postgres test suites, plus a recovery drill. The drill restarts the database, kills a worker mid-job, takes storage offline, and runs a backup and restore.</li>
+<li>Limit: it runs on one machine. Running several API replicas multiplies the sign-in rate limits.</li></ul></section>
+
+<section class="card" aria-labelledby="c-web"><span class="tag">Core</span><h3 id="c-web">Web app (semaje-web)</h3>
+<p>The browser interface for the library, recording, meetings, settings, speech models, local AI and API keys. When a service is down it says so, rather than showing a working state.</p>
+<ul><li>Checked: unit tests, plus rendered browser tests at desktop and phone widths against a stand-in API.</li></ul></section>
+
+<section class="card" aria-labelledby="c-stt"><span class="tag">Core</span><h3 id="c-stt">Speech recognition (semaje-stt)</h3>
+<p>Whisper for the languages it handles best, and Meta Omnilingual ASR for the long tail. Each request goes to an engine that lists the language, and a language no installed engine lists is refused, not guessed.</p>
+<ul><li>Checked: accuracy on a few languages with public, licensed test audio (<a href="accuracy.html">results</a>).</li>
+<li>Limit: most listed languages haven't been measured. The default models are the smallest ones.</li></ul></section>
+
+<section class="card" aria-labelledby="c-tts"><span class="tag">Core</span><h3 id="c-tts">Speech output (semaje-tts)</h3>
+<p>Piper voices by default, MMS-TTS for about 1,100 languages when an operator accepts its non-commercial license, and custom voices you train.</p>
+<ul><li>Checked: intelligibility on seven languages, by synthesizing a sentence and reading it back with speech recognition.</li>
+<li>Limit: with the default commercial-safe settings there is no Swahili or Kikuyu voice. Igbo, Zulu, Xhosa, Wolof and Luo have no open voice yet.</li></ul></section>
+
+<section class="card" aria-labelledby="c-ext"><span class="tag caution">Install from source</span><h3 id="c-ext">Browser extension (semaje-extension)</h3>
+<p>Dictation into any text field, live captions for a tab, transcription of page media, and read-aloud. One source tree builds for Chromium browsers, Firefox and Safari.</p>
+<ul><li>Limit: it isn't listed in any browser store yet. It works only with your own semaje server.</li></ul></section>
+
+<section class="card" aria-labelledby="c-lang"><span class="tag">Shared</span><h3 id="c-lang">Language registry (semaje-languages)</h3>
+<p>One code per language (for example <code>swh_Latn</code>) with every common alias: <code>sw</code>, <code>sw-KE</code>, <code>Kiswahili</code>. Every other part resolves languages through it, so they always agree.</p>
+<ul><li>1,693 entries. An entry means the language is known by name, not that it is transcribed well.</li></ul></section>
+
+<section class="card" aria-labelledby="c-bot"><span class="tag caution">Experimental</span><h3 id="c-bot">Meeting bot (semaje-meeting-bot)</h3>
+<p>An optional container that joins Google Meet, Microsoft Teams or Zoom as a clearly named, visible participant, records the call once the host admits it, and hands the audio to your semaje server.</p>
+<ul><li>Limit: it hasn't been measured in a live meeting yet, and Zoom support is experimental.</li></ul></section>
+
+<section class="card" aria-labelledby="c-llm"><span class="tag">Optional</span><h3 id="c-llm">Local AI enrichment</h3>
+<p>Summaries, action items and questions answered from a transcript, using a model on your own machine: Ollama, any OpenAI-compatible local server, or a local Claude Code install. Settings lists the models each server reports.</p>
+<ul><li>Limit: hosted providers such as OpenAI or Anthropic are listed as not available. Connecting one would send transcripts off your machines and needs a key-handling design first.</li></ul></section>
+
+<section class="card" aria-labelledby="c-sso"><span class="tag">Core</span><h3 id="c-sso">Sign-in and single sign-on</h3>
+<p>Email and password accounts, or single sign-on through your organization's OpenID Connect provider (Authorization Code with PKCE). Keycloak, Authelia and Dex are documented. You can turn off password sign-in completely.</p>
+<ul><li>Checked: the full sign-in flow against a test identity provider, including replay and forged-callback attempts.</li>
+<li>Limit: not yet tried against a real Keycloak, Authelia or Dex install. Single logout is not built.</li></ul></section>
+</div>
+</main>
+<footer><div class="inner">
+<p>semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
+</div></footer>
+</body>
+</html>

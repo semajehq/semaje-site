@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>semaje: speech to text and back, on your own servers</title>
+<meta name="description" content="Self-hosted transcription, captions and read-aloud built on open-source speech models.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="inner">
+<a class="brand" href="index.html">semaje</a>
+<nav class="primary" aria-label="Site"><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="components.html">Components</a></li><li><a href="accuracy.html">Language accuracy</a></li><li><a href="self-host.html">Run it</a></li></ul></nav>
+<a class="button secondary signin-link" href="sign-in.html">Sign in</a>
+</div></header>
+<main id="main">
+<h1>Speech to text and back, on your own servers</h1>
+<p class="lede">semaje turns recordings into searchable transcripts, adds dictation, captions and read-aloud in the browser, and runs open-source speech models on hardware you control. Audio doesn't leave your infrastructure unless you send it somewhere.</p>
+<div class="actions">
+<a class="button" href="sign-in.html">Sign in to your workspace</a>
+<a class="button secondary" href="components.html">See the components</a>
+</div>
+
+<h2>What it does today</h2>
+<div class="grid">
+<div class="card"><h3>Transcribe recordings</h3><p>Upload audio or video, or record in the browser. Jobs queue, survive restarts, and land in a searchable library with exports.</p></div>
+<div class="card"><h3>Work as a team</h3><p>Workspaces with owner, admin, member and viewer roles, invites, scoped API keys, an audit log, and single sign-on through your own OpenID Connect provider.</p></div>
+<div class="card"><h3>Use it anywhere you type</h3><p>A browser extension for dictation, tab captions and read-aloud, talking only to your own semaje server.</p></div>
+<div class="card"><h3>Summaries without a cloud</h3><p>Optional summaries and action items through a local model (Ollama, llama.cpp, or a local Claude Code install). Hosted AI providers are not connected.</p></div>
+</div>
+
+<h2>About the language numbers</h2>
+<div class="note"><p>The language registry lists 1,693 languages, and 1,674 of them can be sent to an installed speech engine. That is not the same as accuracy. Accuracy has been measured on a small set of languages so far, with small samples. The <a href="accuracy.html">accuracy page</a> lists every measured number and how it was measured. A language that isn't on that page hasn't been checked.</p></div>
+
+<h2>Built from open parts</h2>
+<p>Speech recognition uses OpenAI Whisper (MIT) and Meta Omnilingual ASR (Apache-2.0). Speech output uses Piper by default. Sign-in works with open-source identity providers such as Keycloak, Authelia or Dex. Everything runs with Docker Compose on a single machine, and nothing requires a hosted AI service.</p>
+</main>
+<footer><div class="inner">
+<p>semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
+</div></footer>
+</body>
+</html>

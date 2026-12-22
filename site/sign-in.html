@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in: semaje</title>
+<meta name="description" content="Sign in to your semaje workspace.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="inner">
+<a class="brand" href="index.html">semaje</a>
+<nav class="primary" aria-label="Site"><ul><li><a href="index.html">Overview</a></li><li><a href="components.html">Components</a></li><li><a href="accuracy.html">Language accuracy</a></li><li><a href="self-host.html">Run it</a></li></ul></nav>
+<a class="button secondary signin-link" href="sign-in.html" aria-current="page">Sign in</a>
+</div></header>
+<main id="main">
+<h1>Sign in to your workspace</h1>
+<p class="lede">semaje has no central account. Each organization runs its own server, and you sign in there with your email and password or through your organization's single sign-on.</p>
+
+<div id="signin-configured" hidden>
+<div class="actions">
+<a class="button" id="signin-go" href="#">Go to <span id="signin-name">your workspace</span></a>
+</div>
+<p>This opens your semaje server's sign-in page. If your organization uses single sign-on, you'll see a <strong>Sign in with …</strong> button there, and it sends you to your identity provider. semaje never sees your password in that case.</p>
+</div>
+
+<div id="signin-unconfigured">
+<div class="note"><p><strong>This site isn't linked to a semaje server yet.</strong> If your organization gave you a semaje address, open it and sign in there. If you run this site, set <code>appUrl</code> in <code>config.json</code> to your semaje web address, for example <code>https://semaje.example.org</code>.</p></div>
+</div>
+
+<h2>How single sign-on works</h2>
+<ol>
+<li>Your semaje server sends you to your organization's identity provider, such as Keycloak, Authelia or Dex, using OpenID Connect with PKCE.</li>
+<li>You sign in there, with multi-factor authentication if your provider requires it.</li>
+<li>semaje checks the provider's signed answer. It must come from the expected provider, be meant for this server, belong to this browser's sign-in attempt, and carry a verified email.</li>
+<li>You get in if you were invited, if your email domain is allowed, or if you're the first person on a new server.</li>
+</ol>
+<p>Removing someone in your identity provider stops new sign-ins for them. Removing them from the semaje workspace ends their access to it.</p>
+<script type="module" src="sign-in.js"></script>
+</main>
+<footer><div class="inner">
+<p>semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
+</div></footer>
+</body>
+</html>
