@@ -59,6 +59,4 @@ points at someone else's server.
 ## Not done
 
 - **Not hosted anywhere.** This repo has no remote, and publishing it needs approval.
-- **The full WAXAL Kenyan-language results aren't on the page yet.** Add them through `WAXAL_FULL` in the
-  builder once the evaluation summary is in `semaje/docs/languages.md`.
 - **No real semaje server has been linked.** The linked state is tested with a placeholder URL.

@@ -48,7 +48,7 @@ test('no page claims catalog size as accuracy', () => {
 test('measured-language count equals the languages in the speech recognition tables', () => {
   const h = html['accuracy.html']
   const shown = Number(h.match(/<strong>(\d+)<\/strong><span>languages with speech recognition accuracy/)[1])
-  const sttTables = [...h.matchAll(/<h2>(Spot check|Kikuyu and Dholuo)[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/g)].map(m => m[2])
+  const sttTables = [...h.matchAll(/<h2>(Spot check|Kikuyu and Dholuo|Kenyan languages)[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/g)].map(m => m[2])
   const langs = new Set(sttTables.flatMap(tb => [...tb.matchAll(/<tr><td>([^<]+)<\/td>/g)].map(m => m[1].replace(/^Dholuo$/, 'Luo (Dholuo)'))))
   assert.equal(shown, langs.size, `count ${shown} vs table languages ${[...langs].join(', ')}`)
 })

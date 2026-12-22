@@ -45,15 +45,27 @@
 </tbody></table></div>
 <p>Five utterances is a very small sample. Treat these as a sign of direction, not as a guarantee.</p>
 
-<h2>Kikuyu and Dholuo: WAXAL read speech</h2>
+<h2>Kikuyu and Dholuo: WAXAL engine comparison</h2>
 <div class="table-wrap"><table>
-<caption>Google WAXAL test recordings, the same 40 clips for each engine. Rows whose audio doesn't match its script were left out.</caption>
+<caption>An earlier run: Google WAXAL test recordings, the same 40 clips for each engine. Rows whose audio doesn't match its script were left out.</caption>
 <thead><tr><th scope="col">Language</th><th scope="col">Omnilingual CTC-300M (default)</th><th scope="col">MMS-1b-all (opt-in, non-commercial license)</th></tr></thead>
 <tbody>
 <tr><td>Kikuyu</td><td>CER 21.4%, WER 86.1%</td><td>CER 19.1%, WER 57.1%</td></tr>
 <tr><td>Dholuo</td><td>CER 10.7%, WER 47.6%</td><td>CER 10.0%, WER 37.3%</td></tr>
 </tbody></table></div>
 <p>WAXAL is read speech, and where each speaker comes from isn't verified. These numbers don't show how Kenyan meetings will transcribe. That needs consented meeting recordings, which haven't been collected yet.</p>
+
+<h2>Kenyan languages: full WAXAL test splits</h2>
+<div class="table-wrap"><table>
+<caption>Every clip in the public google/WaxalNLP test splits for Swahili, Dholuo and Kikuyu, run on 2026-12-22 with the default install on an Apple M4 CPU. Clips whose audio doesn't fit their script are left out. The range is a 95% bootstrap interval.</caption>
+<thead><tr><th scope="col">Language</th><th scope="col">Engine</th><th scope="col" class="num">Clips (speakers)</th><th scope="col" class="num">CER</th><th scope="col" class="num">95% range</th><th scope="col" class="num">WER</th></tr></thead>
+<tbody>
+<tr><td>Swahili</td><td>Omnilingual (automatic)</td><td class="num">142 (7)</td><td class="num">7.3%</td><td class="num">5.8–8.9%</td><td class="num">24.0%</td></tr>
+<tr><td>Swahili</td><td>Whisper <code>base</code> (forced)</td><td class="num">142 (7)</td><td class="num">18.2%</td><td class="num">16.9–19.6%</td><td class="num">87.3%</td></tr>
+<tr><td>Dholuo</td><td>Omnilingual (automatic)</td><td class="num">182 (8)</td><td class="num">10.4%</td><td class="num">8.3–13.1%</td><td class="num">44.5%</td></tr>
+<tr><td>Kikuyu</td><td>Omnilingual (automatic)</td><td class="num">156 (7)</td><td class="num">22.5%</td><td class="num">19.2–26.6%</td><td class="num">88.5%</td></tr>
+</tbody></table></div>
+<p>Character accuracy is usable for Swahili and Dholuo. Kikuyu word accuracy is poor on the smallest model: most words contain at least one mistake. Like the rows above, this is read speech from a handful of speakers, not Kenyan meetings.</p>
 
 
 <h2>Speech output intelligibility</h2>
