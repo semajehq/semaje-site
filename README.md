@@ -13,6 +13,11 @@ step, no framework and no runtime dependencies.
 | `scripts/serve.mjs` | Local preview on `127.0.0.1` |
 | `tests/` | Gate tests (`*.test.mjs`) and the rendered check (`render.e2e.mjs`) |
 
+## Hosting
+
+GitHub Pages serves `site/` from `main` through `.github/workflows/pages.yml`. The workflow runs the gate tests
+first, so a page that breaks a rule doesn't go live.
+
 ## Work on it
 
 ```bash
@@ -58,5 +63,4 @@ points at someone else's server.
 
 ## Not done
 
-- **Not hosted anywhere.** This repo has no remote, and publishing it needs approval.
 - **No real semaje server has been linked.** The linked state is tested with a placeholder URL.
