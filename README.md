@@ -8,7 +8,7 @@ step, no framework and no runtime dependencies.
 
 | Path | What it is |
 |---|---|
-| `site/` | What gets hosted: `index.html`, `components.html`, `accuracy.html`, `self-host.html`, `sign-in.html`, `styles.css`, `sign-in.js`, `config.json` |
+| `site/` | What gets hosted: `index.html`, `components.html`, `accuracy.html`, `self-host.html`, `sign-in.html`, `pricing.html`, `styles.css`, `theme.js`, `favicon.svg`, `sign-in.js`, `contact.js`, `config.json` |
 | `scripts/build_pages.py` | The source of every page's copy and the shared header, nav and footer. Edit copy here, then run it. Standard library only. |
 | `scripts/serve.mjs` | Local preview on `127.0.0.1` |
 | `tests/` | Gate tests (`*.test.mjs`) and the rendered check (`render.e2e.mjs`) |
@@ -26,6 +26,23 @@ npm run serve                      # http://127.0.0.1:4321
 npm test                           # gate tests: <1 s, no network
 PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs npm run test:render   # Chromium at 390 px and 1280 px
 ```
+
+If Playwright's headless shell isn't installed, add `PLAYWRIGHT_CHANNEL=chromium` to use the full Chromium.
+
+## Theme
+
+The site wears the app's theme, so moving from this site to a Semaje server feels like one product:
+
+- **Tokens.** The block between `Theme tokens` and `End theme tokens` in `site/styles.css` copies the
+  `:root` and `.dark` variables of `semaje-web/src/styles/app.css`. `tests/theme.test.mjs` fails when any
+  value differs. CI checks out semaje-web for this; locally it reads `../semaje-web` or `$SEMAJE_WEB_DIR`.
+  To change a colour, change it in the app first, then copy it here.
+- **Header.** Same brand mark (`BRAND_SVG` in the builder, also `site/favicon.svg`), pill navigation, and
+  pill buttons as the app header.
+- **Light and dark.** `site/theme.js` follows the app's rule: a saved `localStorage.theme` of `light` or
+  `dark`, else the system setting. The header button flips and saves it. The script loads in `<head>`
+  so there is no flash. Without JavaScript, a media query applies the system setting and the button stays
+  hidden. The saved choice is shared with the app only when both are served from the same origin.
 
 ## Sign-in
 

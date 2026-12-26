@@ -24,7 +24,14 @@ jobs:
           node-version: 22
       # Gate tests: builder output is committed and current, links, claims, accessibility, URL safety.
       # The figure-provenance test skips here (no semaje checkout beside this repo); it runs locally.
+      # The theme test compares site/styles.css tokens with the app's (semaje-web is public).
+      - uses: actions/checkout@v4
+        with:
+          repository: semajehq/semaje-web
+          path: .deps/semaje-web
       - run: npm test
+        env:
+          SEMAJE_WEB_DIR: .deps/semaje-web
 
   deploy:
     if: github.event_name != 'pull_request'

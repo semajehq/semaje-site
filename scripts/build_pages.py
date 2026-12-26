@@ -7,6 +7,11 @@
 Standard library only. Edit copy here, never in site/*.html.
 Every number must trace to a measured source listed on accuracy.html.
 """
+# Same mark as the app header (semaje-web src/components/Header.jsx) and the lucide Moon/Sun icons it uses.
+BRAND_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c2.8-6 6-9 9.5-9C17.2 6 19 7.7 19 10c0 2.6-2.3 4-5.3 3.4"/><path d="M4 18c3.7-2 7.1-2.8 10.3-2.3 2.2.3 4 1.2 5.5 2.8"/></svg>'
+_ICON='<svg class="{c}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+MOON_SVG=_ICON.format(c='icon-moon', d='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')
+SUN_SVG=_ICON.format(c='icon-sun', d='<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>')
 NAV=[('index.html','Overview'),('components.html','Components'),('accuracy.html','Language accuracy'),('self-host.html','Run it'),('pricing.html','Pricing')]
 def page(fname, title, desc, body):
     cur = ' aria-current="page"'
@@ -19,29 +24,34 @@ def page(fname, title, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="inner">
-<a class="brand" href="index.html">semaje</a>
+<a class="brand" href="index.html" aria-label="Semaje home"><span class="brand-mark" aria-hidden="true">{BRAND_SVG}</span><span class="brand-name">Semaje</span></a>
 <nav class="primary" aria-label="Site"><ul>{links}</ul></nav>
+<div class="header-tools">
+<button type="button" class="icon-button theme-toggle" aria-label="Use dark theme" title="Dark theme" hidden>{MOON_SVG}{SUN_SVG}</button>
 <a class="button secondary signin-link" href="sign-in.html"{signin_cur}>Sign in</a>
+</div>
 </div></header>
 <main id="main">
 {body.strip()}
 </main>
 <footer><div class="inner">
-<p>semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
+<p>Semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
 </div></footer>
 </body>
 </html>
 '''
 pages={}
-pages['index.html']=('semaje: speech to text and back, on your own servers',
+pages['index.html']=('Semaje: speech to text and back, on your own servers',
  'Self-hosted transcription, captions and read-aloud built on open-source speech models.', '''
 <h1>Speech to text and back, on your own servers</h1>
-<p class="lede">semaje turns recordings into searchable transcripts, adds dictation, captions and read-aloud in the browser, and runs open-source speech models on hardware you control. Audio doesn't leave your infrastructure unless you send it somewhere.</p>
+<p class="lede">Semaje turns recordings into searchable transcripts, adds dictation, captions and read-aloud in the browser, and runs open-source speech models on hardware you control. Audio doesn't leave your infrastructure unless you send it somewhere.</p>
 <div class="actions">
 <a class="button" href="sign-in.html">Sign in to your workspace</a>
 <a class="button secondary" href="components.html">See the components</a>
@@ -51,7 +61,7 @@ pages['index.html']=('semaje: speech to text and back, on your own servers',
 <div class="grid">
 <div class="card"><h3>Transcribe recordings</h3><p>Upload audio or video, or record in the browser. Jobs queue, survive restarts, and land in a searchable library with exports.</p></div>
 <div class="card"><h3>Work as a team</h3><p>Workspaces with owner, admin, member and viewer roles, invites, scoped API keys, an audit log, and single sign-on through your own OpenID Connect provider.</p></div>
-<div class="card"><h3>Use it anywhere you type</h3><p>A browser extension for dictation, tab captions and read-aloud, talking only to your own semaje server.</p></div>
+<div class="card"><h3>Use it anywhere you type</h3><p>A browser extension for dictation, tab captions and read-aloud, talking only to your own Semaje server.</p></div>
 <div class="card"><h3>Summaries without a cloud</h3><p>Optional summaries and action items through a local model (Ollama, llama.cpp, or a local Claude Code install). Hosted AI providers are not connected.</p></div>
 </div>
 
@@ -59,13 +69,13 @@ pages['index.html']=('semaje: speech to text and back, on your own servers',
 <div class="note"><p>The language registry lists 1,693 languages, and 1,674 of them can be sent to an installed speech engine. That is not the same as accuracy. Accuracy has been measured on a small set of languages so far, with small samples. The <a href="accuracy.html">accuracy page</a> lists every measured number and how it was measured. A language that isn't on that page hasn't been checked.</p></div>
 
 <h2>Free, and open source</h2>
-<p>semaje costs nothing to run: it is Apache-2.0 licensed, and you host it yourself. If your organization wants semaje designed, deployed and supported for you, that enterprise work is scoped and billed per engagement. See <a href="pricing.html">pricing</a>.</p>
+<p>Semaje costs nothing to run: it is Apache-2.0 licensed, and you host it yourself. If your organization wants Semaje designed, deployed and supported for you, that enterprise work is scoped and billed per engagement. See <a href="pricing.html">pricing</a>.</p>
 
 <h2>Built from open parts</h2>
 <p>Speech recognition uses OpenAI Whisper (MIT) and Meta Omnilingual ASR (Apache-2.0). Speech output uses Piper by default. Sign-in works with open-source identity providers such as Keycloak, Authelia or Dex. Everything runs with Docker Compose on a single machine, and nothing requires a hosted AI service.</p>
 ''')
-pages['components.html']=('Components: semaje','Every part of semaje: what it does, how it is tested, and its current limits.', '''
-<h1>The parts of semaje</h1>
+pages['components.html']=('Components: Semaje','Every part of Semaje: what it does, how it is tested, and its current limits.', '''
+<h1>The parts of Semaje</h1>
 <p class="lede">Each part lives in its own repository and can be run, tested and upgraded on its own. Here is what each one does, what has been checked, and what hasn't.</p>
 
 <div class="grid">
@@ -90,14 +100,14 @@ pages['components.html']=('Components: semaje','Every part of semaje: what it do
 
 <section class="card" aria-labelledby="c-ext"><span class="tag caution">Install from source</span><h3 id="c-ext">Browser extension (semaje-extension)</h3>
 <p>Dictation into any text field, live captions for a tab, transcription of page media, and read-aloud. One source tree builds for Chromium browsers, Firefox and Safari.</p>
-<ul><li>Limit: it isn't listed in any browser store yet. It works only with your own semaje server.</li></ul></section>
+<ul><li>Limit: it isn't listed in any browser store yet. It works only with your own Semaje server.</li></ul></section>
 
 <section class="card" aria-labelledby="c-lang"><span class="tag">Shared</span><h3 id="c-lang">Language registry (semaje-languages)</h3>
 <p>One code per language (for example <code>swh_Latn</code>) with every common alias: <code>sw</code>, <code>sw-KE</code>, <code>Kiswahili</code>. Every other part resolves languages through it, so they always agree.</p>
 <ul><li>1,693 entries. An entry means the language is known by name, not that it is transcribed well.</li></ul></section>
 
 <section class="card" aria-labelledby="c-bot"><span class="tag caution">Experimental</span><h3 id="c-bot">Meeting bot (semaje-meeting-bot)</h3>
-<p>An optional container that joins Google Meet, Microsoft Teams or Zoom as a clearly named, visible participant, records the call once the host admits it, and hands the audio to your semaje server.</p>
+<p>An optional container that joins Google Meet, Microsoft Teams or Zoom as a clearly named, visible participant, records the call once the host admits it, and hands the audio to your Semaje server.</p>
 <ul><li>Limit: it hasn't been measured in a live meeting yet, and Zoom support is experimental.</li></ul></section>
 
 <section class="card" aria-labelledby="c-llm"><span class="tag">Optional</span><h3 id="c-llm">Local AI enrichment</h3>
@@ -110,9 +120,9 @@ pages['components.html']=('Components: semaje','Every part of semaje: what it do
 <li>Limit: Keycloak and Authelia have not been tried yet. Single logout is not built.</li></ul></section>
 </div>
 ''')
-pages['self-host.html']=('Run semaje: semaje','How to run semaje on your own machine or server.', '''
+pages['self-host.html']=('Run it: Semaje','How to run Semaje on your own machine or server.', '''
 <h1>Run it yourself</h1>
-<p class="lede">semaje runs with Docker Compose. The default profile fits a laptop CPU with 8 GB of memory.</p>
+<p class="lede">Semaje runs with Docker Compose. The default profile fits a laptop CPU with 8 GB of memory.</p>
 
 <h2>Start</h2>
 <div class="table-wrap"><pre style="margin:0;padding:14px 16px;overflow-x:auto"><code>git clone https://github.com/semajehq/semaje
@@ -124,7 +134,7 @@ deploy/semaje cpu up</code></pre></div>
 <h2>Open it to a team</h2>
 <ol>
 <li>Set <code>AUTH_ADAPTER=local-db</code> and a random <code>JWT_SECRET</code> (<code>openssl rand -hex 32</code>).</li>
-<li>To add single sign-on, register semaje as an OpenID Connect client in your identity provider and set the <code>OIDC_*</code> values. The platform's <code>docs/sso.md</code> covers Keycloak, Authelia and Dex.</li>
+<li>To add single sign-on, register Semaje as an OpenID Connect client in your identity provider and set the <code>OIDC_*</code> values. The platform's <code>docs/sso.md</code> covers Keycloak, Authelia and Dex.</li>
 <li>Put a TLS-terminating proxy in front of it. The stack has no TLS of its own.</li>
 <li>The first account becomes the workspace owner. Other people join by invite, or through allowed email domains with single sign-on.</li>
 </ol>
@@ -141,32 +151,32 @@ deploy/semaje cpu up</code></pre></div>
 </tbody></table></div>
 <p>Models download only when an operator chooses to. Nothing is fetched on its own.</p>
 ''')
-pages['sign-in.html']=('Sign in: semaje','Sign in to your semaje workspace.', '''
+pages['sign-in.html']=('Sign in: Semaje','Sign in to your Semaje workspace.', '''
 <h1>Sign in to your workspace</h1>
-<p class="lede">semaje has no central account. Each organization runs its own server, and you sign in there with your email and password or through your organization's single sign-on.</p>
+<p class="lede">Semaje has no central account. Each organization runs its own server, and you sign in there with your email and password or through your organization's single sign-on.</p>
 
 <div id="signin-configured" hidden>
 <div class="actions">
 <a class="button" id="signin-go" href="#">Go to <span id="signin-name">your workspace</span></a>
 </div>
-<p>This opens your semaje server's sign-in page. If your organization uses single sign-on, you'll see a <strong>Sign in with …</strong> button there, and it sends you to your identity provider. semaje never sees your password in that case.</p>
+<p>This opens your Semaje server's sign-in page. If your organization uses single sign-on, you'll see a <strong>Sign in with …</strong> button there, and it sends you to your identity provider. Semaje never sees your password in that case.</p>
 </div>
 
 <div id="signin-unconfigured">
-<div class="note"><p><strong>This site isn't linked to a semaje server yet.</strong> If your organization gave you a semaje address, open it and sign in there. If you run this site, set <code>appUrl</code> in <code>config.json</code> to your semaje web address, for example <code>https://semaje.example.org</code>.</p></div>
+<div class="note"><p><strong>This site isn't linked to a Semaje server yet.</strong> If your organization gave you a Semaje address, open it and sign in there. If you run this site, set <code>appUrl</code> in <code>config.json</code> to your Semaje web address, for example <code>https://semaje.example.org</code>.</p></div>
 </div>
 
 <h2>How single sign-on works</h2>
 <ol>
-<li>Your semaje server sends you to your organization's identity provider, such as Keycloak, Authelia or Dex, using OpenID Connect with PKCE.</li>
+<li>Your Semaje server sends you to your organization's identity provider, such as Keycloak, Authelia or Dex, using OpenID Connect with PKCE.</li>
 <li>You sign in there, with multi-factor authentication if your provider requires it.</li>
-<li>semaje checks the provider's signed answer. It must come from the expected provider, be meant for this server, belong to this browser's sign-in attempt, and carry a verified email.</li>
+<li>Semaje checks the provider's signed answer. It must come from the expected provider, be meant for this server, belong to this browser's sign-in attempt, and carry a verified email.</li>
 <li>You get in if you were invited, if your email domain is allowed, or if you're the first person on a new server.</li>
 </ol>
-<p>Removing someone in your identity provider stops new sign-ins for them. Removing them from the semaje workspace ends their access to it.</p>
+<p>Removing someone in your identity provider stops new sign-ins for them. Removing them from the Semaje workspace ends their access to it.</p>
 <script type="module" src="sign-in.js"></script>
 ''')
-pages['accuracy.html']=('Language accuracy: semaje','What has been measured for each language, how, and what has not been checked.', '''
+pages['accuracy.html']=('Language accuracy: Semaje','What has been measured for each language, how, and what has not been checked.', '''
 <h1>Language accuracy, with the evidence</h1>
 <p class="lede">These are three different numbers. Only the last one tells you how well a language is transcribed.</p>
 
@@ -226,11 +236,11 @@ WAXAL_FULL
 <p>Each table matches <code>docs/languages.md</code> in the semaje repository, which also has the commands to reproduce it. The speech recognition evals fail if a language gets worse than its recorded threshold.</p>
 ''')
 
-pages['pricing.html']=('Pricing: semaje','semaje is free open-source software. Enterprise builds and deployments are billed per engagement.', '''
+pages['pricing.html']=('Pricing: Semaje','Semaje is free open-source software. Enterprise builds and deployments are billed per engagement.', '''
 <h1>Free to run. Paid when you want us to build it for you.</h1>
-<p class="lede">semaje is open source under the Apache-2.0 license. You can run it, change it and use it commercially without paying anyone. Billing starts only when an organization asks for an enterprise build, deployment or support.</p>
+<p class="lede">Semaje is open source under the Apache-2.0 license. You can run it, change it and use it commercially without paying anyone. Billing starts only when an organization asks for an enterprise build, deployment or support.</p>
 
-<h2>Two ways to use semaje</h2>
+<h2>Two ways to use Semaje</h2>
 <div class="grid">
 <section class="card" aria-labelledby="p-oss"><span class="tag">Free</span><h3 id="p-oss">Open source</h3>
 <p>Everything in the repositories, on your own hardware.</p>
@@ -245,7 +255,7 @@ pages['pricing.html']=('Pricing: semaje','semaje is free open-source software. E
 </section>
 
 <section class="card" aria-labelledby="p-ent"><span class="tag">Billed per engagement</span><h3 id="p-ent">Enterprise</h3>
-<p>For organizations that want semaje designed, deployed and looked after for them. Each engagement is scoped and quoted on its own, and you're billed only for what you agree to.</p>
+<p>For organizations that want Semaje designed, deployed and looked after for them. Each engagement is scoped and quoted on its own, and you're billed only for what you agree to.</p>
 <ul>
 <li>Deployment on your servers or your cloud account, including TLS and backups</li>
 <li>Connecting your identity provider for single sign-on</li>
@@ -255,14 +265,14 @@ pages['pricing.html']=('Pricing: semaje','semaje is free open-source software. E
 <li>Support terms and response times agreed in writing</li>
 </ul>
 <div class="actions" id="enterprise-contact" hidden><a class="button" id="enterprise-contact-link" href="#">Talk to us about an enterprise build</a></div>
-<p id="enterprise-contact-missing" class="note-inline">To ask about an enterprise build, contact the semaje team through <a href="https://github.com/semajehq">github.com/semajehq</a>.</p>
+<p id="enterprise-contact-missing" class="note-inline">To ask about an enterprise build, contact the Semaje team through <a href="https://github.com/semajehq">github.com/semajehq</a>.</p>
 </section>
 </div>
 
 <h2>What stays the same either way</h2>
 <ul>
 <li>The software is the same open-source code. Enterprise work doesn't lock features behind a license.</li>
-<li>Your data stays where you run semaje. An engagement doesn't need your recordings to leave your infrastructure unless you choose to share them.</li>
+<li>Your data stays where you run Semaje. An engagement doesn't need your recordings to leave your infrastructure unless you choose to share them.</li>
 <li>Accuracy claims follow the <a href="accuracy.html">measured evidence</a>. If your languages aren't measured yet, measuring them comes first.</li>
 </ul>
 <script type="module" src="contact.js"></script>
