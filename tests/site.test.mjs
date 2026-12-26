@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -24,10 +25,19 @@ test('every local link and asset exists, and in-page anchors have targets', () =
       // A '#' placeholder is allowed only on a script-filled button inside a block that starts hidden.
       if (ref === '#') { assert.match(h, /<div[^>]*\bhidden\b[^>]*>(?:(?!<\/div>)[\s\S])*?href="#"/, `${f}: bare # link outside a hidden, script-filled block`); continue }
       const [path, anchor] = ref.split('#')
-      const target = path ? path : f
+      const target = path ? path.split('?')[0] : f
       assert.ok(existsSync(join(site, target)), `${f}: broken link ${ref}`)
       if (anchor) assert.ok(html[target]?.includes(`id="${anchor}"`), `${f}: missing anchor #${anchor} in ${target}`)
     }
+  }
+})
+
+test('every stylesheet, script, icon and recording is addressed by its contents', () => {
+  // Without this, a browser holding last week's stylesheet pairs it with today's page (seen in Brave).
+  for (const [f, h] of Object.entries(html)) {
+    const refs = [...h.matchAll(/(?:href|src|data-src)="([\w./-]+\.(?:css|js|svg|mp3))(?:\?v=(\w+))?"/g)]
+    assert.ok(refs.some(r => r[1] === 'styles.css'), f)
+    for (const [, path, v] of refs) assert.equal(v, createHash('sha256').update(readFileSync(join(site, path))).digest('hex').slice(0, 10), `${f}: ${path}`)
   }
 })
 

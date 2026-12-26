@@ -15,7 +15,7 @@ words.forEach((w, i) => { if (!i || w.s - words[i - 1].e > 0.25) phrases.push([]
 const phraseAt = t => { let k = 0; phrases.forEach((p, i) => { if (p[0].s <= t) k = i }); return k }
 
 /* ── Player: one clock, with sound (the audio element) or silent (the frame time) ── */
-const audio = new Audio(); audio.preload = 'none'; audio.src = 'voice.mp3'
+const audio = new Audio(); audio.preload = 'none'; audio.src = $('stage').dataset.src
 let t = still.matches ? duration : 0, mode = 'idle', last = 0, frame = 0, stopAt = duration
 const button = $('play'), seek = $('seek'), stage = $('stage'), spans = [...$('spoken').children]
 const canvas = $('wave').querySelector('canvas'), ctx = canvas.getContext('2d')
@@ -31,8 +31,9 @@ function paintWords() {
   })
 }
 function size() {
-  const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2)
-  W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0)
+  // Measured from the box, not the canvas, and capped: a canvas must never be able to grow itself.
+  const r = $('wave').getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2)
+  W = Math.min(r.width, 8000); H = Math.min(r.height, 400); canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0)
   const n = Math.max(40, Math.floor(W / (W < 600 ? 6 : 9)))
   bars = Array.from({ length: n }, (_, i) => ({ at: (i + 0.5) / n * duration, h: bars[Math.floor(i / n * bars.length)]?.h ?? 0 }))
 }
@@ -79,7 +80,7 @@ let heard = false
 button.addEventListener('click', () => { if (mode === 'sound') return pause(); const from = heard && t < duration - 0.1 ? t : 0; heard = true; play(from) })
 seek.addEventListener('input', () => { const to = Number(seek.value); stopAt = duration; heard = true; if (mode === 'silent') setMode('idle'); t = to; if (mode === 'sound') audio.currentTime = to; wake() })
 audio.addEventListener('ended', () => { t = duration; setMode('idle') })
-new ResizeObserver(() => { size(); wake() }).observe(canvas)
+new ResizeObserver(() => { size(); wake() }).observe($('wave'))
 new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 size(); if (!still.matches) setMode('silent'); else wake()
 
@@ -135,7 +136,7 @@ const spread = (k, n) => Math.round((k + 0.5) * TOTAL / n)
 const lit = new Set(Array.from({ length: LIT }, (_, k) => spread(k, LIT) + [31, -47, 12, 55, -20, 40, -36][k % 7]))
 const unrouted = new Set(Array.from({ length: TOTAL - ROUTED }, (_, k) => spread(k, TOTAL - ROUTED) + 3))
 function drawDots(p = 1) {
-  const w = dots.clientWidth, gap = w < 600 ? 7.6 : 9.6, cols = Math.floor(w / gap), rows = Math.ceil(TOTAL / cols), g = w / cols, h = rows * g + 16, d = Math.min(devicePixelRatio || 1, 2)
+  const w = Math.min(dots.parentElement.clientWidth - 40, 1200), gap = w < 600 ? 7.6 : 9.6, cols = Math.floor(w / gap), rows = Math.ceil(TOTAL / cols), g = w / cols, h = rows * g + 16, d = Math.min(devicePixelRatio || 1, 2)
   if (dots.width !== Math.round(w * d) || dots.height !== Math.round(h * d)) { dots.width = Math.round(w * d); dots.height = Math.round(h * d); dots.style.height = `${h}px` }
   dctx.setTransform(d, 0, 0, d, 0, 0); dctx.clearRect(0, 0, w, h)
   const css = getComputedStyle(dots), ink = css.color, hot = css.getPropertyValue('--pick')

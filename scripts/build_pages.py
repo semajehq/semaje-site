@@ -8,7 +8,7 @@ Standard library only. Edit copy here (the home page is scripts/home.html), neve
 Every number must trace to a measured source listed on accuracy.html.
 """
 from html import escape as esc
-import json, os, re, sys
+import hashlib, json, os, re, sys
 HERE=os.path.dirname(os.path.abspath(__file__))
 VOICE=json.load(open(os.path.join(HERE,'../demo/voice.json'),encoding='utf-8'))
 # Same mark as the app header (semaje-web src/components/Header.jsx) and the lucide Moon/Sun icons it uses.
@@ -52,6 +52,13 @@ def page(fname, title, desc, body):
 </body>
 </html>
 '''
+
+def stamp(html):
+    """Add a fingerprint of each asset's contents to its address. GitHub Pages lets browsers keep files for ten
+    minutes, so without this a returning visitor can get a new page with the previous stylesheet or script."""
+    def tag(m):
+        with open(os.path.join(OUT, m[2]), 'rb') as f: return f'{m[1]}{m[2]}?v={hashlib.sha256(f.read()).hexdigest()[:10]}"'
+    return re.sub(r'((?:href|src|data-src)=")([\w./-]+\.(?:css|js|svg|mp3))"', tag, html)
 
 def wave_path(values, width, height, every=1):
     """A smooth line through the recording's loudness, swinging above and below the middle."""
@@ -321,7 +328,7 @@ def render():
     out = {}
     for f, (t, d, b) in pages.items():
         b = b.replace('MEASURED_COUNT', str(len(MEASURED_STT))).replace('WAXAL_FULL', WAXAL_FULL)
-        out[f] = page(f, t, d, b)
+        out[f] = stamp(page(f, t, d, b))
     return out
 
 if __name__ == '__main__':

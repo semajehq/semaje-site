@@ -18,6 +18,10 @@ step, no framework and no runtime dependencies.
 GitHub Pages serves `site/` from `main` through `.github/workflows/pages.yml`. The workflow runs the gate tests
 first, so a page that breaks a rule doesn't go live.
 
+GitHub Pages lets browsers keep files for ten minutes. The builder adds a fingerprint of each asset's contents to its
+address (`styles.css?v=…`), so a new page never loads an old stylesheet. Run `build_pages.py` after changing any file
+in `site/`, not only the copy; the tests fail if you forget.
+
 ## Work on it
 
 ```bash

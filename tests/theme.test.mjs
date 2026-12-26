@@ -52,8 +52,8 @@ test('every page loads the theme before paint and carries the app header pieces'
   for (const f of pages) {
     const h = readFileSync(join(site, f), 'utf8')
     const head = h.slice(0, h.indexOf('</head>'))
-    assert.match(head, /<script src="theme\.js"><\/script>/, `${f}: theme.js must load in <head>`)
-    assert.doesNotMatch(head, /theme\.js"[^>]*\b(defer|async|type="module")/, `${f}: theme.js must run before paint`)
+    assert.match(head, /<script src="theme\.js\?v=\w+"><\/script>/, `${f}: theme.js must load in <head>`)
+    assert.doesNotMatch(head, /theme\.js[^>]*\b(defer|async|type="module")/, `${f}: theme.js must run before paint`)
     assert.match(h, /class="brand-mark" aria-hidden="true"><svg/, `${f}: brand mark`)
     assert.match(h, /<span class="brand-name">Semaje<\/span>/, `${f}: brand name`)
     // The toggle needs JavaScript, so it starts hidden and theme.js reveals it.
