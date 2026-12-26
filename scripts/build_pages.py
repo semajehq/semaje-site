@@ -4,9 +4,13 @@
     python3 scripts/build_pages.py          # write site/*.html
     python3 scripts/build_pages.py --check  # exit 1 if a committed page differs (used by the tests)
 
-Standard library only. Edit copy here, never in site/*.html.
+Standard library only. Edit copy here (the home page is scripts/home.html), never in site/*.html.
 Every number must trace to a measured source listed on accuracy.html.
 """
+from html import escape as esc
+import json, os, re, sys
+HERE=os.path.dirname(os.path.abspath(__file__))
+VOICE=json.load(open(os.path.join(HERE,'../demo/voice.json'),encoding='utf-8'))
 # Same mark as the app header (semaje-web src/components/Header.jsx) and the lucide Moon/Sun icons it uses.
 BRAND_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c2.8-6 6-9 9.5-9C17.2 6 19 7.7 19 10c0 2.6-2.3 4-5.3 3.4"/><path d="M4 18c3.7-2 7.1-2.8 10.3-2.3 2.2.3 4 1.2 5.5 2.8"/></svg>'
 _ICON='<svg class="{c}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
@@ -25,6 +29,7 @@ def page(fname, title, desc, body):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
 </head>
@@ -39,7 +44,7 @@ def page(fname, title, desc, body):
 </div>
 </div></header>
 <main id="main">
-{body.strip()}
+{lay_out(fname, body)}
 </main>
 <footer><div class="inner">
 <p>Semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
@@ -47,33 +52,47 @@ def page(fname, title, desc, body):
 </body>
 </html>
 '''
+
+def wave_path(values, width, height, every=1):
+    """A smooth line through the recording's loudness, swinging above and below the middle."""
+    v=values[::every]; step=width/(len(v)-1); mid=height/2
+    pts=[(i*step, mid+(mid-3)*x*(1 if i%2 else -1)) for i,x in enumerate(v)]
+    d=f'M0 {mid:.0f}'
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+        m=(x0+x1)/2; d+=f'C{m:.0f} {y0:.1f} {m:.0f} {y1:.1f} {x1:.0f} {y1:.1f}'
+    return d
+
+def bars_svg(values, every=2):
+    v=values[::every]
+    rects=''.join(f'<rect x="{i*8}" y="{50-max(2,x*48):.0f}" width="4.5" height="{max(4,x*96):.0f}" rx="2.2"/>' for i,x in enumerate(v))
+    return f'<svg class="mast-wave" viewBox="0 0 {len(v)*8} 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{rects}</svg>'
+
+def home():
+    """scripts/home.html with the real recording's words, timings and loudness filled in."""
+    w=VOICE['words']; clock=lambda t: f'0:{int(t):02d}'
+    spans=' '.join(f'<span class="w" data-t="{esc(x["t"])}" style="--w:{x["w"]}">{esc(x["t"])}</span>' for x in w)
+    hits=''
+    for i,x in enumerate(w):
+        if x['t'].strip('.,')!='you': continue
+        a,z=max(0,i-3),i+4; j=lambda l: esc(' '.join(y['t'] for y in l))
+        hits+=f'<li><p><time>{clock(x["s"])}</time><span>{j(w[a:i])} <mark>{esc(x["t"])}</mark> {j(w[i+1:z])}</span></p></li>'
+    body=open(os.path.join(HERE,'home.html'),encoding='utf-8').read()
+    for k,v in {'WORDS':spans,'HITS':hits,'DURATION':f'{VOICE["duration"]:.2f}','SECONDS':f'{VOICE["transcribeMs"]/1000:.1f}','MARK':BRAND_SVG,'FLOW':wave_path(VOICE['loudness'],1200,60,4)}.items():
+        body=body.replace('{{'+k+'}}',v)
+    assert '{{' not in body, 'unfilled placeholder in home.html'
+    data=json.dumps({k:VOICE[k] for k in ('duration','step','loudness','words')},ensure_ascii=False).replace('</','<\\/')
+    return body.replace('id="dots"',f'id="dots" data-measured="MEASURED_COUNT"')+f'\n<script type="application/json" id="voice">{data}</script>\n<script type="module" src="voice.js"></script>'
+
+def lay_out(fname, body):
+    """The home page brings its own full-width sections. Every other page opens with the same teal masthead."""
+    body=body.strip()
+    if fname=='index.html': return body
+    m=re.match(r'(<h1>.*?</h1>\s*(?:<p class="lede">.*?</p>)?)(.*)',body,re.S)
+    return f'<div class="mast">{bars_svg(VOICE["loudness"])}<div class="wrap">{m[1].strip()}</div></div>\n<div class="wrap page">\n{m[2].strip()}\n</div>'
+
 pages={}
 pages['index.html']=('Semaje: speech to text and back, on your own servers',
- 'Self-hosted transcription, captions and read-aloud built on open-source speech models.', '''
-<h1>Speech to text and back, on your own servers</h1>
-<p class="lede">Semaje turns recordings into searchable transcripts, adds dictation, captions and read-aloud in the browser, and runs open-source speech models on hardware you control. Audio doesn't leave your infrastructure unless you send it somewhere.</p>
-<div class="actions">
-<a class="button" href="sign-in.html">Sign in to your workspace</a>
-<a class="button secondary" href="components.html">See the components</a>
-</div>
-
-<h2>What it does today</h2>
-<div class="grid">
-<div class="card"><h3>Transcribe recordings</h3><p>Upload audio or video, or record in the browser. Jobs queue, survive restarts, and land in a searchable library with exports.</p></div>
-<div class="card"><h3>Work as a team</h3><p>Workspaces with owner, admin, member and viewer roles, invites, scoped API keys, an audit log, and single sign-on through your own OpenID Connect provider.</p></div>
-<div class="card"><h3>Use it anywhere you type</h3><p>A browser extension for dictation, tab captions and read-aloud, talking only to your own Semaje server.</p></div>
-<div class="card"><h3>Summaries without a cloud</h3><p>Optional summaries and action items through a local model (Ollama, llama.cpp, or a local Claude Code install). Hosted AI providers are not connected.</p></div>
-</div>
-
-<h2>About the language numbers</h2>
-<div class="note"><p>The language registry lists 1,693 languages, and 1,674 of them can be sent to an installed speech engine. That is not the same as accuracy. Accuracy has been measured on a small set of languages so far, with small samples. The <a href="accuracy.html">accuracy page</a> lists every measured number and how it was measured. A language that isn't on that page hasn't been checked.</p></div>
-
-<h2>Free, and open source</h2>
-<p>Semaje costs nothing to run: it is Apache-2.0 licensed, and you host it yourself. If your organization wants Semaje designed, deployed and supported for you, that enterprise work is scoped and billed per engagement. See <a href="pricing.html">pricing</a>.</p>
-
-<h2>Built from open parts</h2>
-<p>Speech recognition uses OpenAI Whisper (MIT) and Meta Omnilingual ASR (Apache-2.0). Speech output uses Piper by default. Sign-in works with open-source identity providers such as Keycloak, Authelia or Dex. Everything runs with Docker Compose on a single machine, and nothing requires a hosted AI service.</p>
-''')
+ 'Self-hosted transcription, captions and read-aloud built on open-source speech models.', home())
 pages['components.html']=('Components: Semaje','Every part of Semaje: what it does, how it is tested, and its current limits.', '''
 <h1>The parts of Semaje</h1>
 <p class="lede">Each part lives in its own repository and can be run, tested and upgraded on its own. Here is what each one does, what has been checked, and what hasn't.</p>
@@ -278,7 +297,6 @@ pages['pricing.html']=('Pricing: Semaje','Semaje is free open-source software. E
 <script type="module" src="contact.js"></script>
 ''')
 
-import os, sys
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
 # Languages with measured speech recognition accuracy: the union of the STT tables on accuracy.html.

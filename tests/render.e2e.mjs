@@ -131,3 +131,55 @@ test('theme: without JavaScript the system setting still applies and the toggle 
     } finally { await close() }
   }
 })
+
+const heroState = page => page.evaluate(() => ({ mode: document.documentElement.dataset.voice, t: Number(document.getElementById('seek').value),
+  said: document.querySelectorAll('.w[data-is="said"]').length, now: document.querySelector('.w[data-is="now"]')?.textContent, height: document.getElementById('spoken').offsetHeight }))
+
+test('home: runs silently, keeps its layout, then plays with sound and pauses', async () => {
+  const { page, problems, close } = await visit(plainBase, 'index.html', 1280)
+  try {
+    await page.waitForTimeout(1500)
+    const a = await heroState(page)
+    assert.equal(a.mode, 'silent'); assert.ok(a.said > 0 && a.said < 44, `mid-run, ${a.said} words said`)
+    assert.ok(await page.evaluate(() => document.getElementById('wave').getBoundingClientRect().bottom) <= 830, 'the waveform is on the first laptop screen')
+    await page.getByRole('button', { name: 'Play with sound' }).click()
+    await page.waitForFunction(() => document.documentElement.dataset.voice === 'sound' && Number(document.getElementById('seek').value) > 0.6)
+    const b = await heroState(page)
+    assert.equal(b.mode, 'sound'); assert.ok(b.t < 4, 'sound starts from the top'); assert.equal(b.height, a.height, 'lines did not reflow')
+    await page.getByRole('button', { name: 'Pause' }).click()
+    assert.equal((await heroState(page)).mode, 'idle')
+    await page.getByRole('slider', { name: 'Position in the recording' }).fill('14.45')
+    await page.waitForFunction(() => document.querySelectorAll('.w[data-is="said"]').length === 44)
+    assert.deepEqual(problems, [])
+  } finally { await close() }
+})
+
+test('home: search finds words, handles none and empty, and a result plays that moment', async () => {
+  const { page, problems, close } = await visit(plainBase, 'index.html', 1280, { reducedMotion: 'reduce' })
+  try {
+    const box = page.getByRole('searchbox', { name: 'Search the transcript' }), found = page.locator('#found')
+    assert.equal(await found.textContent(), '3 matches')
+    await box.fill('zebra'); assert.equal(await found.textContent(), 'No matches in this recording')
+    await box.fill('  '); assert.equal(await found.textContent(), 'Type a word from the recording')
+    await box.fill('<b>'); assert.equal(await page.locator('#hits b').count(), 0)
+    await box.fill('MACHINE'); assert.equal(await found.textContent(), '1 match')
+    await page.locator('#hits button').click()
+    await page.waitForFunction(() => document.documentElement.dataset.voice === 'sound')
+    const at = (await heroState(page)).t; assert.ok(at >= 8.6 && at < 9.9, `starts a few words before the match, at ${at}`)
+    await page.waitForFunction(() => document.documentElement.dataset.voice === 'idle', null, { timeout: 5000 })
+    assert.ok((await heroState(page)).t < 12, 'stops after the matched phrase')
+    assert.deepEqual(problems, [])
+  } finally { await close() }
+})
+
+test('home: reduced motion starts at rest; no JavaScript still shows transcript, results and numbers', async () => {
+  const calm = await visit(plainBase, 'index.html', 390, { reducedMotion: 'reduce' })
+  try { const s = await heroState(calm.page); assert.equal(s.said, 44); assert.notEqual(s.mode, 'silent') } finally { await calm.close() }
+  const bare = await visit(plainBase, 'index.html', 390, { javaScriptEnabled: false })
+  try {
+    assert.ok(await bare.page.getByText('machine', { exact: true }).first().isVisible())
+    assert.equal(await bare.page.locator('#hits li').count(), 3)
+    assert.ok(await bare.page.getByText('22.5%').isVisible())
+    for (const id of ['#play', '#wave', '#copy']) assert.equal(await bare.page.locator(id).isVisible(), false, `${id} needs JavaScript`)
+  } finally { await bare.close() }
+})

@@ -1,0 +1,117 @@
+<section class="hero" aria-labelledby="hero-h">
+<div class="wrap hero-top">
+<h1 id="hero-h">You speak. Semaje writes it down.</h1>
+<div>
+<p class="lede">Transcripts, captions, dictation and read-aloud from open-source speech models, running on a server you own.</p>
+<div class="actions">
+<button type="button" class="button on-field" id="play" hidden><svg class="i-play" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8c0 .8.9 1.3 1.6.8l10-6.4a1 1 0 0 0 0-1.6l-10-6.4C1.9-.3 1 .2 1 1.6Z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z" fill="currentColor"/></svg><span>Play with sound</span></button>
+<a class="button ghost-field" href="self-host.html">Run it yourself</a>
+</div>
+</div>
+</div>
+<div class="stage" id="stage">
+<p class="wrap spoken" id="spoken">{{WORDS}}</p>
+<div class="wave" id="wave" hidden><canvas aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="{{DURATION}}" step="0.05" value="0" aria-label="Position in the recording"></div>
+<p class="wrap credit">This is a real run, not a mock-up. Semaje made this voice, then transcribed it in {{SECONDS}} seconds on an Apple M4 chip with its smallest default model. Nothing was corrected. Heavier words were spoken louder.</p>
+</div>
+</section>
+
+<section class="band" aria-labelledby="find-h">
+<div class="wrap split">
+<div class="copy">
+<h2 id="find-h">Find the moment someone said it</h2>
+<p>Upload audio or video, or record in the browser. Recordings queue, survive restarts, and land in a library you can search and export.</p>
+<p class="hint">Search the recording at the top of this page, then pick a result to hear it.</p>
+</div>
+<div class="scene finder">
+<label for="find">Search the transcript</label>
+<input type="search" id="find" value="you" autocomplete="off" spellcheck="false">
+<div class="marks" id="marks" aria-hidden="true"></div>
+<p class="found" id="found" role="status">3 matches</p>
+<ul id="hits">{{HITS}}</ul>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="cap-h">
+<div class="wrap split flip">
+<div class="copy">
+<h2 id="cap-h">Captions for whatever is playing</h2>
+<p>The browser extension captions a tab while it plays, types what you say into any text field, and reads pages aloud. It talks only to your own Semaje server.</p>
+<p class="hint">Installed from source for now. It isn't in the browser stores yet.</p>
+</div>
+<div class="scene tab" data-scene="captions" role="img" aria-label="Illustration: a talk playing in a browser tab, with live captions along the bottom.">
+<div class="tabbar"><i></i><i></i><i></i><span>A talk, playing in a tab</span></div>
+<div class="film"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#e8a27f"/><circle cx="470" cy="120" r="150" fill="#f3c3a4"/><path d="M0 285C120 250 250 262 640 300V360H0Z" fill="#a8482c"/><g class="talker"><path d="M175 360c0-92 50-134 122-134s122 42 122 134Z" fill="#0b7a70"/><path d="M297 226c40 0 74 13 96 40-30 30-66 52-122 94h148c0-92-50-134-122-134Z" fill="#075a52"/><path d="M272 190h52v44c0 16-52 16-52 0Z" fill="#6b3a26"/><ellipse cx="298" cy="150" rx="50" ry="60" fill="#8a4e34"/><path d="M298 90c34 0 50 26 50 60s-20 60-50 60c22-30 26-84 0-120Z" fill="#74402a"/><path d="M244 146c-8-58 22-84 56-84s62 24 52 84c-8-28-24-40-54-40s-46 12-54 40Z" fill="#1d1512"/></g><path d="M398 360V232" stroke="#1d1512" stroke-width="7"/><rect x="380" y="186" width="36" height="58" rx="18" fill="#1d1512"/><rect x="386" y="194" width="9" height="30" rx="4.5" fill="#6d5a52"/></svg>
+<p class="caption"><span>It gets written down, word by word,</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="meet-h">
+<div class="wrap split">
+<div class="copy">
+<h2 id="meet-h">A note-taker everyone can see</h2>
+<p>The meeting bot joins Google Meet, Microsoft Teams or Zoom under its own name. It records once the host lets it in, then hands the audio to your server.</p>
+<p class="hint">Experimental. It hasn't been measured in a live meeting yet.</p>
+</div>
+<div class="scene call" data-scene="call" role="img" aria-label="Illustration: a call with three people and the Semaje note-taker. A ring grows around whoever is speaking.">
+<div class="seat s1"><b>W</b><span>Wanjiru</span></div><div class="seat s2"><b>O</b><span>Otieno</span></div><div class="seat s3"><b>A</b><span>Amina</span></div>
+<div class="seat bot"><b>{{MARK}}</b><span>Semaje, recording</span></div>
+</div>
+</div>
+</section>
+
+<section class="server" aria-labelledby="srv-h">
+<div class="wrap">
+<h2 id="srv-h">The recording never has to leave the building</h2>
+<p class="big">Everything runs with Docker Compose on one machine. Audio stays on your infrastructure unless you send it somewhere.</p>
+<div class="wall">
+<p class="wall-name">Your server</p>
+<ol class="path">
+<li><b>Voice</b><span>An upload, the microphone, or a meeting</span></li>
+<li><b>Speech engine</b><span>OpenAI Whisper and Meta Omnilingual ASR, both open source</span></li>
+<li><b>Transcript</b><span>Searchable, exportable, shared by role</span></li>
+<li><b>Summary</b><span>Optional, from a model on the same machine</span></li>
+</ol>
+<svg class="flow" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="{{FLOW}}"/></svg>
+</div>
+<p class="outside">Hosted AI providers are not connected.</p>
+</div>
+</section>
+
+<section class="band langs" aria-labelledby="lang-h">
+<div class="wrap">
+<h2 id="lang-h">Known by name is not the same as accurate</h2>
+<p class="big">Each dot is one language in the Semaje registry, which lists 1,693. An installed speech engine accepts 1,674 of them. We have measured accuracy on MEASURED_COUNT.</p>
+<canvas id="dots" role="img" aria-label="1,693 dots, one for each listed language. MEASURED_COUNT are highlighted as measured."></canvas>
+<div class="split measured">
+<div class="copy">
+<h3>What we measured in Kenya's languages</h3>
+<p>Characters wrong out of every 100, on public recordings of read speech with the smallest default model. Shorter is better. Real meetings will usually do worse.</p>
+<p><a href="accuracy.html">Every number, and how it was measured</a></p>
+</div>
+<dl class="bars">
+<div style="--v:7.3"><dt>Swahili</dt><dd>7.3%</dd></div>
+<div style="--v:10.4"><dt>Dholuo</dt><dd>10.4%</dd></div>
+<div style="--v:22.5"><dt>Kikuyu</dt><dd>22.5%</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="start" aria-labelledby="start-h">
+<div class="wrap split">
+<div class="copy">
+<h2 id="start-h">Free to run. Yours to change.</h2>
+<p>Semaje is Apache-2.0 licensed. The default setup fits a laptop with 8 GB of memory and no graphics card.</p>
+<p>If your organization wants it designed, deployed and supported for you, that work is <a href="pricing.html">scoped and billed per engagement</a>.</p>
+<div class="actions"><a class="button on-field" href="self-host.html">Read the setup guide</a><a class="button ghost-field" href="components.html">See the components</a></div>
+</div>
+<div class="term"><button type="button" id="copy" hidden>Copy</button>
+<pre tabindex="0" aria-label="Commands to start Semaje"><code id="cmds">git clone https://github.com/semajehq/semaje
+cd semaje
+cp .env.example .env
+deploy/semaje cpu up</code></pre></div>
+</div>
+</section>

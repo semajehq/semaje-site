@@ -16,6 +16,9 @@
   apply(current())
   document.addEventListener('DOMContentLoaded', () => {
     apply(current())
+    // On a phone the nav scrolls sideways: start with the current page in view.
+    const nav = document.querySelector('nav.primary ul'), here = nav?.querySelector('[aria-current]')
+    if (here) nav.scrollLeft = here.offsetLeft - nav.offsetLeft - 40
     document.querySelector('.theme-toggle')?.removeAttribute('hidden')
     document.querySelector('.theme-toggle')?.addEventListener('click', () => {
       const next = root.classList.contains('dark') ? 'light' : 'dark'

@@ -29,6 +29,27 @@ PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs npm run test:render   # Chromium
 
 If Playwright's headless shell isn't installed, add `PLAYWRIGHT_CHANNEL=chromium` to use the full Chromium.
 
+## Home page
+
+`scripts/home.html` holds the home page's copy; `site/voice.js` animates it. The animation is evidence, not
+decoration: it plays one real round trip through Semaje.
+
+| File | What it is |
+|---|---|
+| `demo/tts-request.json` | The request sent to semaje-tts (`en_GB-cori-high`, a public-domain voice) |
+| `demo/stt.json` | semaje-stt's untouched answer for that audio (Whisper `base`, Apple M4) |
+| `demo/voice.json` | Loudness curve, word timings and word weights, from `scripts/build_demo.py clip.wav` |
+| `site/voice.mp3` | The same audio, for the play button |
+
+- A word's font weight is how loudly it was spoken. DM Sans (OFL, `site/fonts/`) is a variable font, so the
+  weight can follow the voice. Each word keeps the width of its final weight, so lines don't reflow.
+- The hero runs once without sound on load, each scene runs once when it comes into view, and nothing loops.
+- With reduced motion nothing moves until the visitor presses play. Without JavaScript the transcript, the
+  search results and every number are still in the page.
+- To change the recording: make a new clip with semaje-tts, transcribe it with semaje-stt, save both JSON
+  files, run `build_demo.py`, then `build_pages.py`. Don't edit the transcript: the tests compare it with
+  `stt.json`.
+
 ## Theme
 
 The site wears the app's theme, so moving from this site to a Semaje server feels like one product:

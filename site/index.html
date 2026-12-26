@@ -6,6 +6,7 @@
 <title>Semaje: speech to text and back, on your own servers</title>
 <meta name="description" content="Self-hosted transcription, captions and read-aloud built on open-source speech models.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="theme.js"></script>
 </head>
@@ -20,29 +21,126 @@
 </div>
 </div></header>
 <main id="main">
-<h1>Speech to text and back, on your own servers</h1>
-<p class="lede">Semaje turns recordings into searchable transcripts, adds dictation, captions and read-aloud in the browser, and runs open-source speech models on hardware you control. Audio doesn't leave your infrastructure unless you send it somewhere.</p>
+<section class="hero" aria-labelledby="hero-h">
+<div class="wrap hero-top">
+<h1 id="hero-h">You speak. Semaje writes it down.</h1>
+<div>
+<p class="lede">Transcripts, captions, dictation and read-aloud from open-source speech models, running on a server you own.</p>
 <div class="actions">
-<a class="button" href="sign-in.html">Sign in to your workspace</a>
-<a class="button secondary" href="components.html">See the components</a>
+<button type="button" class="button on-field" id="play" hidden><svg class="i-play" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8c0 .8.9 1.3 1.6.8l10-6.4a1 1 0 0 0 0-1.6l-10-6.4C1.9-.3 1 .2 1 1.6Z" fill="currentColor"/></svg><svg class="i-pause" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1h4v14H1zM9 1h4v14H9z" fill="currentColor"/></svg><span>Play with sound</span></button>
+<a class="button ghost-field" href="self-host.html">Run it yourself</a>
 </div>
-
-<h2>What it does today</h2>
-<div class="grid">
-<div class="card"><h3>Transcribe recordings</h3><p>Upload audio or video, or record in the browser. Jobs queue, survive restarts, and land in a searchable library with exports.</p></div>
-<div class="card"><h3>Work as a team</h3><p>Workspaces with owner, admin, member and viewer roles, invites, scoped API keys, an audit log, and single sign-on through your own OpenID Connect provider.</p></div>
-<div class="card"><h3>Use it anywhere you type</h3><p>A browser extension for dictation, tab captions and read-aloud, talking only to your own Semaje server.</p></div>
-<div class="card"><h3>Summaries without a cloud</h3><p>Optional summaries and action items through a local model (Ollama, llama.cpp, or a local Claude Code install). Hosted AI providers are not connected.</p></div>
 </div>
+</div>
+<div class="stage" id="stage">
+<p class="wrap spoken" id="spoken"><span class="w" data-t="say" style="--w:560">say</span> <span class="w" data-t="something" style="--w:600">something</span> <span class="w" data-t="worth" style="--w:800">worth</span> <span class="w" data-t="keeping." style="--w:470">keeping.</span> <span class="w" data-t="A" style="--w:550">A</span> <span class="w" data-t="voice" style="--w:780">voice</span> <span class="w" data-t="note," style="--w:650">note,</span> <span class="w" data-t="an" style="--w:640">an</span> <span class="w" data-t="interview," style="--w:800">interview,</span> <span class="w" data-t="an" style="--w:520">an</span> <span class="w" data-t="hour" style="--w:710">hour</span> <span class="w" data-t="of" style="--w:600">of</span> <span class="w" data-t="people" style="--w:430">people</span> <span class="w" data-t="talking" style="--w:700">talking</span> <span class="w" data-t="over" style="--w:720">over</span> <span class="w" data-t="each" style="--w:450">each</span> <span class="w" data-t="other," style="--w:480">other,</span> <span class="w" data-t="it" style="--w:350">it</span> <span class="w" data-t="gets" style="--w:670">gets</span> <span class="w" data-t="written" style="--w:430">written</span> <span class="w" data-t="down," style="--w:600">down,</span> <span class="w" data-t="word" style="--w:800">word</span> <span class="w" data-t="by" style="--w:680">by</span> <span class="w" data-t="word," style="--w:800">word,</span> <span class="w" data-t="on" style="--w:440">on</span> <span class="w" data-t="a" style="--w:860">a</span> <span class="w" data-t="machine" style="--w:710">machine</span> <span class="w" data-t="you" style="--w:800">you</span> <span class="w" data-t="own," style="--w:700">own,</span> <span class="w" data-t="and" style="--w:440">and</span> <span class="w" data-t="when" style="--w:630">when</span> <span class="w" data-t="you" style="--w:720">you</span> <span class="w" data-t="want" style="--w:900">want</span> <span class="w" data-t="to" style="--w:450">to</span> <span class="w" data-t="hear" style="--w:620">hear</span> <span class="w" data-t="it" style="--w:560">it</span> <span class="w" data-t="again," style="--w:520">again,</span> <span class="w" data-t="it" style="--w:320">it</span> <span class="w" data-t="can" style="--w:410">can</span> <span class="w" data-t="read" style="--w:640">read</span> <span class="w" data-t="it" style="--w:520">it</span> <span class="w" data-t="back" style="--w:670">back</span> <span class="w" data-t="to" style="--w:300">to</span> <span class="w" data-t="you." style="--w:460">you.</span></p>
+<div class="wave" id="wave" hidden><canvas aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="14.47" step="0.05" value="0" aria-label="Position in the recording"></div>
+<p class="wrap credit">This is a real run, not a mock-up. Semaje made this voice, then transcribed it in 1.2 seconds on an Apple M4 chip with its smallest default model. Nothing was corrected. Heavier words were spoken louder.</p>
+</div>
+</section>
 
-<h2>About the language numbers</h2>
-<div class="note"><p>The language registry lists 1,693 languages, and 1,674 of them can be sent to an installed speech engine. That is not the same as accuracy. Accuracy has been measured on a small set of languages so far, with small samples. The <a href="accuracy.html">accuracy page</a> lists every measured number and how it was measured. A language that isn't on that page hasn't been checked.</p></div>
+<section class="band" aria-labelledby="find-h">
+<div class="wrap split">
+<div class="copy">
+<h2 id="find-h">Find the moment someone said it</h2>
+<p>Upload audio or video, or record in the browser. Recordings queue, survive restarts, and land in a library you can search and export.</p>
+<p class="hint">Search the recording at the top of this page, then pick a result to hear it.</p>
+</div>
+<div class="scene finder">
+<label for="find">Search the transcript</label>
+<input type="search" id="find" value="you" autocomplete="off" spellcheck="false">
+<div class="marks" id="marks" aria-hidden="true"></div>
+<p class="found" id="found" role="status">3 matches</p>
+<ul id="hits"><li><p><time>0:10</time><span>on a machine <mark>you</mark> own, and when</span></p></li><li><p><time>0:11</time><span>own, and when <mark>you</mark> want to hear</span></p></li><li><p><time>0:14</time><span>it back to <mark>you.</mark> </span></p></li></ul>
+</div>
+</div>
+</section>
 
-<h2>Free, and open source</h2>
-<p>Semaje costs nothing to run: it is Apache-2.0 licensed, and you host it yourself. If your organization wants Semaje designed, deployed and supported for you, that enterprise work is scoped and billed per engagement. See <a href="pricing.html">pricing</a>.</p>
+<section class="band" aria-labelledby="cap-h">
+<div class="wrap split flip">
+<div class="copy">
+<h2 id="cap-h">Captions for whatever is playing</h2>
+<p>The browser extension captions a tab while it plays, types what you say into any text field, and reads pages aloud. It talks only to your own Semaje server.</p>
+<p class="hint">Installed from source for now. It isn't in the browser stores yet.</p>
+</div>
+<div class="scene tab" data-scene="captions" role="img" aria-label="Illustration: a talk playing in a browser tab, with live captions along the bottom.">
+<div class="tabbar"><i></i><i></i><i></i><span>A talk, playing in a tab</span></div>
+<div class="film"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="#e8a27f"/><circle cx="470" cy="120" r="150" fill="#f3c3a4"/><path d="M0 285C120 250 250 262 640 300V360H0Z" fill="#a8482c"/><g class="talker"><path d="M175 360c0-92 50-134 122-134s122 42 122 134Z" fill="#0b7a70"/><path d="M297 226c40 0 74 13 96 40-30 30-66 52-122 94h148c0-92-50-134-122-134Z" fill="#075a52"/><path d="M272 190h52v44c0 16-52 16-52 0Z" fill="#6b3a26"/><ellipse cx="298" cy="150" rx="50" ry="60" fill="#8a4e34"/><path d="M298 90c34 0 50 26 50 60s-20 60-50 60c22-30 26-84 0-120Z" fill="#74402a"/><path d="M244 146c-8-58 22-84 56-84s62 24 52 84c-8-28-24-40-54-40s-46 12-54 40Z" fill="#1d1512"/></g><path d="M398 360V232" stroke="#1d1512" stroke-width="7"/><rect x="380" y="186" width="36" height="58" rx="18" fill="#1d1512"/><rect x="386" y="194" width="9" height="30" rx="4.5" fill="#6d5a52"/></svg>
+<p class="caption"><span>It gets written down, word by word,</span></p></div>
+</div>
+</div>
+</section>
 
-<h2>Built from open parts</h2>
-<p>Speech recognition uses OpenAI Whisper (MIT) and Meta Omnilingual ASR (Apache-2.0). Speech output uses Piper by default. Sign-in works with open-source identity providers such as Keycloak, Authelia or Dex. Everything runs with Docker Compose on a single machine, and nothing requires a hosted AI service.</p>
+<section class="band" aria-labelledby="meet-h">
+<div class="wrap split">
+<div class="copy">
+<h2 id="meet-h">A note-taker everyone can see</h2>
+<p>The meeting bot joins Google Meet, Microsoft Teams or Zoom under its own name. It records once the host lets it in, then hands the audio to your server.</p>
+<p class="hint">Experimental. It hasn't been measured in a live meeting yet.</p>
+</div>
+<div class="scene call" data-scene="call" role="img" aria-label="Illustration: a call with three people and the Semaje note-taker. A ring grows around whoever is speaking.">
+<div class="seat s1"><b>W</b><span>Wanjiru</span></div><div class="seat s2"><b>O</b><span>Otieno</span></div><div class="seat s3"><b>A</b><span>Amina</span></div>
+<div class="seat bot"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c2.8-6 6-9 9.5-9C17.2 6 19 7.7 19 10c0 2.6-2.3 4-5.3 3.4"/><path d="M4 18c3.7-2 7.1-2.8 10.3-2.3 2.2.3 4 1.2 5.5 2.8"/></svg></b><span>Semaje, recording</span></div>
+</div>
+</div>
+</section>
+
+<section class="server" aria-labelledby="srv-h">
+<div class="wrap">
+<h2 id="srv-h">The recording never has to leave the building</h2>
+<p class="big">Everything runs with Docker Compose on one machine. Audio stays on your infrastructure unless you send it somewhere.</p>
+<div class="wall">
+<p class="wall-name">Your server</p>
+<ol class="path">
+<li><b>Voice</b><span>An upload, the microphone, or a meeting</span></li>
+<li><b>Speech engine</b><span>OpenAI Whisper and Meta Omnilingual ASR, both open source</span></li>
+<li><b>Transcript</b><span>Searchable, exportable, shared by role</span></li>
+<li><b>Summary</b><span>Optional, from a model on the same machine</span></li>
+</ol>
+<svg class="flow" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C8 29.9 8 47.0 17 47.0C25 47.0 25 12.6 33 12.6C42 12.6 42 45.9 50 45.9C58 45.9 58 14.3 67 14.3C75 14.3 75 30.1 83 30.1C92 30.1 92 27.9 100 27.9C108 27.9 108 37.7 117 37.7C125 37.7 125 29.9 133 29.9C142 29.9 142 30.0 150 30.0C158 30.0 158 28.5 167 28.5C175 28.5 175 36.8 183 36.8C192 36.8 192 12.7 200 12.7C208 12.7 208 32.9 217 32.9C225 32.9 225 29.8 233 29.8C242 29.8 242 30.1 250 30.1C258 30.1 258 6.3 267 6.3C275 6.3 275 31.1 283 31.1C292 31.1 292 21.7 300 21.7C308 21.7 308 30.3 317 30.3C325 30.3 325 29.9 333 29.9C342 29.9 342 30.2 350 30.2C358 30.2 358 11.2 367 11.2C375 11.2 375 30.3 383 30.3C392 30.3 392 21.5 400 21.5C408 21.5 408 45.9 417 45.9C425 45.9 425 20.7 433 20.7C442 20.7 442 47.5 450 47.5C458 47.5 458 24.7 467 24.7C475 24.7 475 34.2 483 34.2C492 34.2 492 22.3 500 22.3C508 22.3 508 30.2 517 30.2C525 30.2 525 30.0 533 30.0C542 30.0 542 32.6 550 32.6C558 32.6 558 20.9 567 20.9C575 20.9 575 40.2 583 40.2C592 40.2 592 22.7 600 22.7C608 22.7 608 47.1 617 47.1C625 47.1 625 20.7 633 20.7C642 20.7 642 30.5 650 30.5C658 30.5 658 29.9 667 29.9C675 29.9 675 30.0 683 30.0C692 30.0 692 4.8 700 4.8C708 4.8 708 30.2 717 30.2C725 30.2 725 26.3 733 26.3C742 26.3 742 48.4 750 48.4C758 48.4 758 21.2 767 21.2C775 21.2 775 30.4 783 30.4C792 30.4 792 29.9 800 29.9C808 29.9 808 47.0 817 47.0C825 47.0 825 20.6 833 20.6C842 20.6 842 48.6 850 48.6C858 48.6 858 28.9 867 28.9C875 28.9 875 41.0 883 41.0C892 41.0 892 25.2 900 25.2C908 25.2 908 30.0 917 30.0C925 30.0 925 24.4 933 24.4C942 24.4 942 46.2 950 46.2C958 46.2 958 7.3 967 7.3C975 7.3 975 39.3 983 39.3C992 39.3 992 16.3 1000 16.3C1008 16.3 1008 36.5 1017 36.5C1025 36.5 1025 19.9 1033 19.9C1042 19.9 1042 35.6 1050 35.6C1058 35.6 1058 29.9 1067 29.9C1075 29.9 1075 31.7 1083 31.7C1092 31.7 1092 22.9 1100 22.9C1108 22.9 1108 45.4 1117 45.4C1125 45.4 1125 29.5 1133 29.5C1142 29.5 1142 34.5 1150 34.5C1158 34.5 1158 24.5 1167 24.5C1175 24.5 1175 36.6 1183 36.6C1192 36.6 1192 29.9 1200 29.9"/></svg>
+</div>
+<p class="outside">Hosted AI providers are not connected.</p>
+</div>
+</section>
+
+<section class="band langs" aria-labelledby="lang-h">
+<div class="wrap">
+<h2 id="lang-h">Known by name is not the same as accurate</h2>
+<p class="big">Each dot is one language in the Semaje registry, which lists 1,693. An installed speech engine accepts 1,674 of them. We have measured accuracy on 7.</p>
+<canvas id="dots" data-measured="7" role="img" aria-label="1,693 dots, one for each listed language. 7 are highlighted as measured."></canvas>
+<div class="split measured">
+<div class="copy">
+<h3>What we measured in Kenya's languages</h3>
+<p>Characters wrong out of every 100, on public recordings of read speech with the smallest default model. Shorter is better. Real meetings will usually do worse.</p>
+<p><a href="accuracy.html">Every number, and how it was measured</a></p>
+</div>
+<dl class="bars">
+<div style="--v:7.3"><dt>Swahili</dt><dd>7.3%</dd></div>
+<div style="--v:10.4"><dt>Dholuo</dt><dd>10.4%</dd></div>
+<div style="--v:22.5"><dt>Kikuyu</dt><dd>22.5%</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="start" aria-labelledby="start-h">
+<div class="wrap split">
+<div class="copy">
+<h2 id="start-h">Free to run. Yours to change.</h2>
+<p>Semaje is Apache-2.0 licensed. The default setup fits a laptop with 8 GB of memory and no graphics card.</p>
+<p>If your organization wants it designed, deployed and supported for you, that work is <a href="pricing.html">scoped and billed per engagement</a>.</p>
+<div class="actions"><a class="button on-field" href="self-host.html">Read the setup guide</a><a class="button ghost-field" href="components.html">See the components</a></div>
+</div>
+<div class="term"><button type="button" id="copy" hidden>Copy</button>
+<pre tabindex="0" aria-label="Commands to start Semaje"><code id="cmds">git clone https://github.com/semajehq/semaje
+cd semaje
+cp .env.example .env
+deploy/semaje cpu up</code></pre></div>
+</div>
+</section>
+
+<script type="application/json" id="voice">{"duration": 14.475, "step": 0.05, "loudness": [0.005, 0.094, 0.165, 0.538, 0.628, 0.288, 0.234, 0.502, 0.644, 0.401, 0.053, 0.442, 0.589, 0.582, 0.622, 0.796, 0.582, 0.373, 0.045, 0.013, 0.005, 0.324, 0.59, 0.413, 0.077, 0.106, 0.438, 0.415, 0.285, 0.227, 0.121, 0.005, 0.002, 0.002, 0.002, 0.0, 0.0, 0.001, 0.071, 0.383, 0.056, 0.506, 0.806, 0.653, 0.252, 0.191, 0.09, 0.661, 0.64, 0.559, 0.461, 0.316, 0.107, 0.065, 0.027, 0.005, 0.009, 0.008, 0.005, 0.003, 0.002, 0.008, 0.246, 0.792, 0.877, 0.949, 0.867, 0.156, 0.041, 0.024, 0.364, 0.326, 0.309, 0.296, 0.156, 0.011, 0.01, 0.009, 0.005, 0.004, 0.003, 0.016, 0.226, 0.365, 0.009, 0.444, 0.478, 0.542, 0.696, 0.615, 0.515, 0.142, 0.012, 0.184, 0.478, 0.021, 0.313, 0.418, 0.062, 0.169, 0.589, 1.0, 0.616, 0.082, 0.343, 0.554, 0.631, 0.57, 0.65, 0.489, 0.045, 0.35, 0.198, 0.392, 0.153, 0.105, 0.156, 0.429, 0.375, 0.166, 0.287, 0.183, 0.057, 0.006, 0.008, 0.007, 0.004, 0.0, 0.0, 0.001, 0.045, 0.257, 0.096, 0.031, 0.489, 0.734, 0.337, 0.01, 0.111, 0.161, 0.376, 0.444, 0.031, 0.158, 0.269, 0.521, 0.318, 0.206, 0.634, 0.474, 0.37, 0.316, 0.344, 0.317, 0.272, 0.195, 0.017, 0.01, 0.009, 0.007, 0.005, 0.004, 0.003, 0.001, 0.001, 0.011, 0.569, 0.763, 0.932, 0.715, 0.117, 0.064, 0.007, 0.711, 0.729, 0.435, 0.138, 0.644, 0.719, 0.727, 0.682, 0.618, 0.585, 0.47, 0.326, 0.044, 0.019, 0.011, 0.015, 0.013, 0.01, 0.007, 0.004, 0.002, 0.009, 0.359, 0.629, 0.626, 0.705, 0.522, 0.348, 0.419, 0.537, 0.698, 0.689, 0.623, 0.477, 0.295, 0.04, 0.562, 0.729, 0.668, 0.406, 0.385, 0.316, 0.211, 0.177, 0.143, 0.018, 0.001, 0.001, 0.0, 0.0, 0.002, 0.209, 0.307, 0.219, 0.599, 0.601, 0.561, 0.355, 0.626, 0.839, 0.532, 0.185, 0.081, 0.343, 0.315, 0.294, 0.524, 0.509, 0.459, 0.436, 0.139, 0.24, 0.03, 0.404, 0.462, 0.374, 0.291, 0.259, 0.236, 0.207, 0.117, 0.005, 0.004, 0.003, 0.001, 0.001, 0.003, 0.064, 0.191, 0.091, 0.056, 0.264, 0.363, 0.265, 0.475, 0.569, 0.265, 0.404, 0.303, 0.02, 0.414, 0.694, 0.479, 0.168, 0.058, 0.024, 0.135, 0.205, 0.297, 0.273, 0.261, 0.244, 0.074, 0.003, 0.003, 0.003, 0.003], "words": [{"t": "say", "s": 0.0, "e": 0.24, "w": 560}, {"t": "something", "s": 0.24, "e": 0.58, "w": 600}, {"t": "worth", "s": 0.58, "e": 0.9, "w": 800}, {"t": "keeping.", "s": 0.9, "e": 1.28, "w": 470}, {"t": "A", "s": 1.94, "e": 2.0, "w": 550}, {"t": "voice", "s": 2.0, "e": 2.2, "w": 780}, {"t": "note,", "s": 2.2, "e": 2.58, "w": 650}, {"t": "an", "s": 3.02, "e": 3.2, "w": 640}, {"t": "interview,", "s": 3.2, "e": 3.56, "w": 800}, {"t": "an", "s": 4.12, "e": 4.2, "w": 520}, {"t": "hour", "s": 4.2, "e": 4.48, "w": 710}, {"t": "of", "s": 4.48, "e": 4.6, "w": 600}, {"t": "people", "s": 4.6, "e": 4.82, "w": 430}, {"t": "talking", "s": 4.82, "e": 5.22, "w": 700}, {"t": "over", "s": 5.22, "e": 5.56, "w": 720}, {"t": "each", "s": 5.56, "e": 5.82, "w": 450}, {"t": "other,", "s": 5.82, "e": 6.1, "w": 480}, {"t": "it", "s": 6.5, "e": 6.62, "w": 350}, {"t": "gets", "s": 6.62, "e": 6.8, "w": 670}, {"t": "written", "s": 6.8, "e": 7.2, "w": 430}, {"t": "down,", "s": 7.2, "e": 7.64, "w": 600}, {"t": "word", "s": 8.18, "e": 8.46, "w": 800}, {"t": "by", "s": 8.46, "e": 8.74, "w": 680}, {"t": "word,", "s": 8.74, "e": 9.14, "w": 800}, {"t": "on", "s": 9.6, "e": 9.82, "w": 440}, {"t": "a", "s": 9.82, "e": 9.9, "w": 860}, {"t": "machine", "s": 9.9, "e": 10.14, "w": 710}, {"t": "you", "s": 10.14, "e": 10.38, "w": 800}, {"t": "own,", "s": 10.38, "e": 10.72, "w": 700}, {"t": "and", "s": 11.18, "e": 11.28, "w": 440}, {"t": "when", "s": 11.28, "e": 11.4, "w": 630}, {"t": "you", "s": 11.4, "e": 11.54, "w": 720}, {"t": "want", "s": 11.54, "e": 11.68, "w": 900}, {"t": "to", "s": 11.68, "e": 11.86, "w": 450}, {"t": "hear", "s": 11.86, "e": 12.04, "w": 620}, {"t": "it", "s": 12.04, "e": 12.2, "w": 560}, {"t": "again,", "s": 12.2, "e": 12.5, "w": 520}, {"t": "it", "s": 13.0, "e": 13.1, "w": 320}, {"t": "can", "s": 13.1, "e": 13.28, "w": 410}, {"t": "read", "s": 13.28, "e": 13.44, "w": 640}, {"t": "it", "s": 13.44, "e": 13.6, "w": 520}, {"t": "back", "s": 13.6, "e": 13.8, "w": 670}, {"t": "to", "s": 13.8, "e": 14.04, "w": 300}, {"t": "you.", "s": 14.04, "e": 14.24, "w": 460}]}</script>
+<script type="module" src="voice.js"></script>
 </main>
 <footer><div class="inner">
 <p>Semaje is open-source software you run on your own machines. This site describes what has been built and what has been measured. Numbers here come from the project's own test runs. Sources and methods are on the <a href="accuracy.html">accuracy page</a>.</p>
